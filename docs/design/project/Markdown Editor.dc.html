@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#ebe6dd;}
+*{box-sizing:border-box;}
+a{color:oklch(0.5 0.11 45);}
+a:hover{color:oklch(0.42 0.11 45);}
+textarea::placeholder{color:#a79d90;}
+::selection{background:oklch(0.85 0.06 60);}
+</style>
+</helmet>
+<div style="height:100vh;display:flex;flex-direction:column;padding:20px;gap:0;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:#2b2723;">
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#f8f5ef;border:1px solid #dcd4c7;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(60,45,30,.05),0 8px 28px rgba(60,45,30,.06);">
+
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid #e2dacd;background:#f3efe7;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">
+        <button onClick="{{ a.h1 }}" title="제목 1" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:600 12.5px 'IBM Plex Sans KR',sans-serif;" style-hover="background:#e6dfd3;color:#2b2723;">H1</button>
+        <button onClick="{{ a.h2 }}" title="제목 2" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:600 12.5px 'IBM Plex Sans KR',sans-serif;" style-hover="background:#e6dfd3;color:#2b2723;">H2</button>
+        <button onClick="{{ a.h3 }}" title="제목 3" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:600 12.5px 'IBM Plex Sans KR',sans-serif;" style-hover="background:#e6dfd3;color:#2b2723;">H3</button>
+        <div style="width:1px;height:18px;background:#dcd4c7;margin:0 6px;"></div>
+        <button onClick="{{ a.bold }}" title="굵게 (Ctrl+B)" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:700 15px Georgia,serif;" style-hover="background:#e6dfd3;color:#2b2723;">B</button>
+        <button onClick="{{ a.italic }}" title="기울임 (Ctrl+I)" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:italic 400 16px Georgia,serif;" style-hover="background:#e6dfd3;color:#2b2723;">I</button>
+        <button onClick="{{ a.strike }}" title="취소선" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;font:400 15px Georgia,serif;text-decoration:line-through;" style-hover="background:#e6dfd3;color:#2b2723;">S</button>
+        <div style="width:1px;height:18px;background:#dcd4c7;margin:0 6px;"></div>
+        <button onClick="{{ a.quote }}" title="인용" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M4 6h4.5v4.5H6.6L5.2 14H4z"></path><path d="M11 6h4.5v4.5h-1.9L12.2 14H11z"></path></svg></button>
+        <button onClick="{{ a.ul }}" title="글머리 목록" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4" cy="5.5" r="1" fill="currentColor"></circle><circle cx="4" cy="10" r="1" fill="currentColor"></circle><circle cx="4" cy="14.5" r="1" fill="currentColor"></circle><path d="M8 5.5h9M8 10h9M8 14.5h9"></path></svg></button>
+        <button onClick="{{ a.ol }}" title="번호 목록" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.2 4.5l1.3-.8v3.6M8 5.5h9M8 10h9M8 14.5h9"></path><path d="M3 12.6c.3-.6 2.2-.8 2.2.4 0 .9-2.2 1.6-2.2 2.6h2.3" stroke-width="1.2"></path></svg></button>
+        <button onClick="{{ a.task }}" title="체크리스트" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="5" height="5" rx="1"></rect><path d="M3.8 6l1 1 1.6-1.8"></path><rect x="2.5" y="11.5" width="5" height="5" rx="1"></rect><path d="M10.5 6h7M10.5 14h7"></path></svg></button>
+        <div style="width:1px;height:18px;background:#dcd4c7;margin:0 6px;"></div>
+        <button onClick="{{ a.code }}" title="인라인 코드" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"></path></svg></button>
+        <button onClick="{{ a.codeblock }}" title="코드 블록" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect><path d="M8 8l-2 2 2 2M12 8l2 2-2 2"></path></svg></button>
+        <button onClick="{{ a.link }}" title="링크 (Ctrl+K)" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5l3-3"></path><path d="M9.6 6.4l1.1-1.1a3 3 0 014.2 4.2l-1.1 1.1"></path><path d="M10.4 13.6l-1.1 1.1a3 3 0 01-4.2-4.2l1.1-1.1"></path></svg></button>
+        <button onClick="{{ a.image }}" title="이미지" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect><circle cx="7" cy="8" r="1.4"></circle><path d="M3 15l4.5-4.5 3 3 2-2 4.5 4"></path></svg></button>
+        <button onClick="{{ a.table }}" title="표" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect><path d="M2.5 8h15M2.5 12.3h15M8 8v8.5"></path></svg></button>
+        <button onClick="{{ a.hr }}" title="구분선" style="width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#4a433b;cursor:pointer;display:grid;place-items:center;" style-hover="background:#e6dfd3;color:#2b2723;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 10h15"></path><path d="M6 5.5h8M6 14.5h8" stroke-opacity=".35"></path></svg></button>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:2px;padding:3px;background:#e8e2d7;border-radius:8px;">
+        <button onClick="{{ setSplit }}" style="border:0;padding:6px 12px;border-radius:6px;font:500 12.5px 'IBM Plex Sans KR',sans-serif;cursor:pointer;background:{{ mb.split.bg }};color:{{ mb.split.fg }};box-shadow:{{ mb.split.sh }};">분할</button>
+        <button onClick="{{ setEdit }}" style="border:0;padding:6px 12px;border-radius:6px;font:500 12.5px 'IBM Plex Sans KR',sans-serif;cursor:pointer;background:{{ mb.edit.bg }};color:{{ mb.edit.fg }};box-shadow:{{ mb.edit.sh }};">편집</button>
+        <button onClick="{{ setPreview }}" style="border:0;padding:6px 12px;border-radius:6px;font:500 12.5px 'IBM Plex Sans KR',sans-serif;cursor:pointer;background:{{ mb.preview.bg }};color:{{ mb.preview.fg }};box-shadow:{{ mb.preview.sh }};">미리보기</button>
+      </div>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;">
+      <div style="flex:1;min-width:0;display:{{ edDisplay }};flex-direction:column;background:#f8f5ef;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 24px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#9a8f81;text-transform:uppercase;border-bottom:1px solid #ece5da;">
+          <span>Markdown</span>
+          <span style="letter-spacing:0;text-transform:none;">{{ cursorInfo }}</span>
+        </div>
+        <textarea ref="{{ taRef }}" value="{{ text }}" onChange="{{ onChange }}" onKeyDown="{{ onKeyDown }}" onScroll="{{ onEdScroll }}" onSelect="{{ onSelect }}" onClick="{{ onSelect }}" spellCheck="false" placeholder="마크다운으로 내용을 작성하세요" style="flex:1;min-height:0;width:100%;resize:none;border:0;outline:none;background:transparent;padding:24px 28px 80px;font:400 13.5px/1.8 'JetBrains Mono','IBM Plex Sans KR',ui-monospace,monospace;color:#3a342d;tab-size:2;"></textarea>
+      </div>
+      <div style="width:1px;background:#e2dacd;display:{{ divDisplay }};"></div>
+      <div style="flex:1;min-width:0;display:{{ pvDisplay }};flex-direction:column;background:{{ pvBg }};">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 24px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{ pvLabel }};text-transform:uppercase;border-bottom:1px solid {{ pvRule }};">
+          <span>미리보기</span>
+          <span style="letter-spacing:0;text-transform:none;">{{ readTime }}</span>
+        </div>
+        <div ref="{{ pvRef }}" onClick="{{ onPvClick }}" onScroll="{{ onPvScroll }}" style="flex:1;min-height:0;overflow:auto;position:relative;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;padding:12px 16px 12px 24px;border-top:1px solid #e2dacd;background:#f3efe7;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:14px;font-size:12.5px;color:#7a7064;">
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:{{ dotColor }};"></span>{{ saveLabel }}</span>
+        <span style="color:#c9bfb1;">|</span>
+        <span>{{ counts }}</span>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <button onClick="{{ cancel }}" style="height:38px;padding:0 18px;border-radius:8px;border:1px solid #d3cabc;background:#fbf9f5;color:#4a433b;font:500 14px 'IBM Plex Sans KR',sans-serif;cursor:pointer;" style-hover="background:#f1ece3;">취소</button>
+        <button onClick="{{ save }}" style="height:38px;padding:0 16px 0 20px;border-radius:8px;border:0;background:oklch(0.5 0.11 45);color:#fffaf3;font:500 14px 'IBM Plex Sans KR',sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;" style-hover="background:oklch(0.44 0.11 45);">저장<span style="font:400 11px 'JetBrains Mono',monospace;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.16);">⌘S</span></button>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#2b2723;color:#f6f1e8;padding:10px 18px;border-radius:8px;font-size:13.5px;box-shadow:0 8px 24px rgba(30,20,10,.2);display:flex;align-items:center;gap:10px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:oklch(0.78 0.1 60);"></span>{{ toast }}
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;background:rgba(40,30,20,.32);display:grid;place-items:center;padding:20px;">
+      <div onClick="{{ stop }}" style="width:100%;max-width:380px;background:#fbf9f5;border-radius:12px;padding:24px;box-shadow:0 20px 50px rgba(30,20,10,.25);">
+        <div style="font:600 17px 'IBM Plex Sans KR',sans-serif;margin-bottom:8px;">변경 사항을 버릴까요?</div>
+        <div style="font-size:14px;line-height:1.6;color:#6e655b;text-wrap:pretty;">저장하지 않은 내용이 사라지고 마지막으로 저장한 상태로 돌아갑니다.</div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:22px;">
+          <button onClick="{{ closeConfirm }}" style="height:36px;padding:0 16px;border-radius:8px;border:1px solid #d3cabc;background:#fbf9f5;color:#4a433b;font:500 13.5px 'IBM Plex Sans KR',sans-serif;cursor:pointer;" style-hover="background:#f1ece3;">계속 편집</button>
+          <button onClick="{{ discard }}" style="height:36px;padding:0 16px;border-radius:8px;border:0;background:#2b2723;color:#f6f1e8;font:500 13.5px 'IBM Plex Sans KR',sans-serif;cursor:pointer;" style-hover="background:#463f37;">버리기</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;previewTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;paper&quot;,&quot;sepia&quot;,&quot;night&quot;],&quot;default&quot;:&quot;paper&quot;,&quot;tsType&quot;:&quot;'paper'|'sepia'|'night'&quot;,&quot;section&quot;:&quot;미리보기&quot;},&quot;previewFontSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:15,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:17,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;미리보기&quot;},&quot;scrollSync&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;동작&quot;}}">
+const MONO="'JetBrains Mono','IBM Plex Sans KR',ui-monospace,monospace";
+const SANS="'IBM Plex Sans KR',system-ui,sans-serif";
+const SERIF="'Noto Serif KR',Georgia,serif";
+const THEMES={
+  paper:{bg:'#fcfaf6',ink:'#2b2723',muted:'#6e655b',rule:'#e6dfd3',codeBg:'#f2ece2',codeInk:'#8a3d1c',accent:'oklch(0.5 0.11 45)',thBg:'#f5f0e7',qBg:'#f6f1e8',qBar:'#d6c4ab',label:'#9a8f81'},
+  sepia:{bg:'#f3ead9',ink:'#3a2f24',muted:'#71614f',rule:'#e0d2bb',codeBg:'#eadcc4',codeInk:'#7f3a18',accent:'oklch(0.48 0.11 45)',thBg:'#ece0cb',qBg:'#ede2cf',qBar:'#c9b08d',label:'#9a8671'},
+  night:{bg:'#1f1d1a',ink:'#e7e0d4',muted:'#a39888',rule:'#37322c',codeBg:'#2c2925',codeInk:'#eba882',accent:'oklch(0.76 0.1 55)',thBg:'#282521',qBg:'#25221e',qBar:'#5c4d3c',label:'#7d7366'}
+};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function slug(s){return s.toLowerCase().replace(/[`*_~]/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s+/g,'-');}
+function inline(src,t){
+  let s=esc(src);const codes=[];
+  s=s.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000';});
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]*)\)/g,(m,alt,src)=>src&&src!=='https://'?`<img src="${src}" alt="${alt}" style="max-width:100%;border-radius:6px;display:block;margin:1em 0;">`:`<span style="display:block;margin:1em 0;padding:28px;border:1px dashed ${t.rule};border-radius:8px;text-align:center;font:12px ${MONO};color:${t.muted};background:repeating-linear-gradient(45deg,transparent 0 8px,${t.thBg} 8px 9px);">이미지 · ${alt||'대체 텍스트'}</span>`);
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]*)\)/g,(m,txt,href)=>href.startsWith('#')
+    ?`<a href="${href}" data-anchor="${href.slice(1)}" style="color:${t.accent};text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:${t.qBar};">${txt}</a>`
+    :`<a href="${href}" target="_blank" rel="noopener" style="color:${t.accent};text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;">${txt}</a>`);
+  s=s.replace(/\*\*(.+?)\*\*/g,`<strong style="font-weight:700;color:${t.ink};">$1</strong>`);
+  s=s.replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,'$1<em>$2</em>');
+  s=s.replace(/~~(.+?)~~/g,`<del style="color:${t.muted};">$1</del>`);
+  s=s.replace(/\u0000(\d+)\u0000/g,(m,i)=>`<code style="font:500 0.82em ${MONO};background:${t.codeBg};color:${t.codeInk};padding:.18em .45em;border-radius:4px;white-space:nowrap;">${codes[i]}</code>`);
+  return s;
+}
+const BLOCK=/^(#{1,6}\s|>|```|\s*[-*+]\s|\s*\d+\.\s|(-{3,}|\*{3,})\s*$)/;
+function cells(l){return l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());}
+function md(src,t,fs,nested){
+  const L=src.replace(/\r/g,'').split('\n');const out=[];let i=0;
+  const isTable=k=>L[k]&&L[k].includes('|')&&L[k+1]&&/^\s*\|?\s*:?-{2,}/.test(L[k+1]);
+  while(i<L.length){
+    const l=L[i];
+    if(!l.trim()){i++;continue;}
+    if(/^```/.test(l)){const lang=l.slice(3).trim();const buf=[];i++;while(i<L.length&&!/^```/.test(L[i]))buf.push(L[i++]);i++;
+      out.push(`<div style="margin:1.4em 0;border-radius:8px;background:${t.codeBg};overflow:hidden;">${lang?`<div style="padding:7px 16px;font:500 11px ${MONO};color:${t.muted};border-bottom:1px solid ${t.rule};">${esc(lang)}</div>`:''}<pre style="margin:0;padding:14px 16px;overflow:auto;font:400 13px/1.7 ${MONO};color:${t.ink};">${esc(buf.join('\n'))}</pre></div>`);continue;}
+    let m=l.match(/^(#{1,6})\s+(.*)$/);
+    if(m){const n=m[1].length,raw=m[2];const st={
+      1:`font:700 ${Math.round(fs*1.9)}px/1.3 ${SERIF};letter-spacing:-0.015em;margin:0 0 .7em;`,
+      2:`font:700 ${Math.round(fs*1.3)}px/1.4 ${SERIF};margin:2.4em 0 .9em;padding-bottom:.45em;border-bottom:1px solid ${t.rule};`,
+      3:`font:600 ${Math.round(fs*1.1)}px/1.5 ${SERIF};margin:1.8em 0 .6em;`}[n]||`font:600 ${fs}px/1.5 ${SERIF};margin:1.5em 0 .5em;`;
+      out.push(`<h${n} id="${esc(slug(raw))}" style="${st}color:${t.ink};scroll-margin-top:24px;">${inline(raw,t)}</h${n}>`);i++;continue;}
+    if(/^(-{3,}|\*{3,})\s*$/.test(l)){out.push(`<hr style="border:0;height:1px;background:${t.rule};margin:2.4em 0;">`);i++;continue;}
+    if(/^>/.test(l)){const buf=[];while(i<L.length&&/^>/.test(L[i]))buf.push(L[i++].replace(/^>\s?/,''));
+      out.push(`<blockquote style="margin:1.4em 0;padding:.85em 1.2em;background:${t.qBg};border-left:3px solid ${t.qBar};color:${t.muted};font-size:.94em;line-height:1.75;">${md(buf.join('\n'),t,fs,true)}</blockquote>`);continue;}
+    if(isTable(i)){const head=cells(L[i]);i+=2;const rows=[];while(i<L.length&&L[i].includes('|')&&L[i].trim())rows.push(cells(L[i++]));
+      out.push(`<div style="margin:1.4em 0;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font:400 ${fs-2}px/1.6 ${SANS};color:${t.ink};"><thead><tr>${head.map(h=>`<th style="text-align:left;font-weight:600;padding:10px 14px;background:${t.thBg};border-bottom:1px solid ${t.rule};color:${t.muted};font-size:.9em;">${inline(h,t)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,ci)=>`<td style="padding:10px 14px;border-bottom:1px solid ${t.rule};vertical-align:top;${ci===0?'white-space:nowrap;width:1%;':''}">${inline(c,t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);continue;}
+    if(/^\s*[-*+]\s/.test(l)){const items=[];while(i<L.length&&/^\s*[-*+]\s/.test(L[i]))items.push(L[i++].replace(/^\s*[-*+]\s/,''));
+      out.push(`<ul style="margin:.8em 0;padding-left:1.3em;">${items.map(it=>{const tk=it.match(/^\[([ xX])\]\s(.*)$/);
+        if(tk){const on=tk[1]!==' ';return `<li style="list-style:none;margin:.4em 0 .4em -1.3em;display:flex;gap:.6em;align-items:baseline;"><span style="flex:none;width:.95em;height:.95em;border:1.5px solid ${on?t.accent:t.qBar};background:${on?t.accent:'transparent'};border-radius:3px;transform:translateY(.12em);color:${t.bg};font:700 .7em/1 ${SANS};display:inline-grid;place-items:center;">${on?'✓':''}</span><span style="${on?`color:${t.muted};text-decoration:line-through;`:''}">${inline(tk[2],t)}</span></li>`;}
+        return `<li style="margin:.4em 0;padding-left:.2em;">${inline(it,t)}</li>`;}).join('')}</ul>`);continue;}
+    if(/^\s*\d+\.\s/.test(l)){const start=parseInt(l,10);const items=[];while(i<L.length&&/^\s*\d+\.\s/.test(L[i]))items.push(L[i++].replace(/^\s*\d+\.\s/,''));
+      out.push(`<ol start="${start}" style="margin:.8em 0;padding-left:1.5em;">${items.map(it=>`<li style="margin:.45em 0;padding-left:.3em;">${inline(it,t)}</li>`).join('')}</ol>`);continue;}
+    const buf=[l];i++;while(i<L.length&&L[i].trim()&&!BLOCK.test(L[i])&&!isTable(i))buf.push(L[i++]);
+    out.push(`<p style="margin:${nested?'.2em 0':'.9em 0'};">${buf.map(b=>inline(b,t)).join('<br>')}</p>`);
+  }
+  if(nested)return out.join('');
+  return `<article style="max-width:720px;margin:0 auto;padding:44px 52px 96px;font:400 ${fs}px/1.85 ${SERIF};color:${t.ink};word-break:keep-all;overflow-wrap:break-word;">${out.join('')}</article>`;
+}
+const KEY='mdproto.saved.v1';
+class Component extends DCLogic {
+  state={text:'',saved:'',mode:'split',toast:null,confirm:false,savedAt:null,cursor:{ln:1,col:1}};
+  taRef=React.createRef(); pvRef=React.createRef(); lock=null;
+  componentDidMount(){
+    let st=null;try{st=localStorage.getItem(KEY);}catch(e){}
+    if(st!=null)this.setState({text:st,saved:st});
+    else fetch('./sample.md').then(r=>r.text()).then(t=>this.setState({text:t,saved:t})).catch(()=>{});
+    this.onWinKey=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();this.save();}};
+    window.addEventListener('keydown',this.onWinKey);
+    this.paint();
+  }
+  componentWillUnmount(){window.removeEventListener('keydown',this.onWinKey);clearTimeout(this.tt);}
+  componentDidUpdate(){this.paint();}
+  theme(){return THEMES[this.props.previewTheme]||THEMES.paper;}
+  paint(){const el=this.pvRef.current;if(!el)return;const fs=this.props.previewFontSize??17;const k=(this.props.previewTheme||'paper')+fs+'|'+this.state.text;if(el.__k===k)return;el.__k=k;el.innerHTML=md(this.state.text,this.theme(),fs);}
+  toastMsg(msg){clearTimeout(this.tt);this.setState({toast:msg});this.tt=setTimeout(()=>this.setState({toast:null}),2200);}
+  save=()=>{try{localStorage.setItem(KEY,this.state.text);}catch(e){}const d=new Date();this.setState({saved:this.state.text,savedAt:d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')});this.toastMsg('저장되었습니다');};
+  cancel=()=>{if(this.state.text!==this.state.saved)this.setState({confirm:true});else this.toastMsg('변경 사항이 없습니다');};
+  discard=()=>{this.setState({text:this.state.saved,confirm:false});this.toastMsg('마지막 저장 상태로 되돌렸습니다');};
+  updCursor(){const ta=this.taRef.current;if(!ta)return;const b=ta.value.slice(0,ta.selectionStart).split('\n');this.setState({cursor:{ln:b.length,col:b[b.length-1].length+1}});}
+  apply(kind){
+    const ta=this.taRef.current;if(!ta)return;
+    if(this.state.mode==='preview')this.setState({mode:'split'});
+    const v=this.state.text,s=ta.selectionStart,e=ta.selectionEnd,sel=v.slice(s,e);
+    const set=(nv,a,b)=>this.setState({text:nv},()=>{ta.focus();ta.setSelectionRange(a,b);this.updCursor();});
+    const wrap=(p,q,ph)=>{
+      if(v.slice(s-p.length,s)===p&&v.slice(e,e+q.length)===q)return set(v.slice(0,s-p.length)+sel+v.slice(e+q.length),s-p.length,e-p.length);
+      const tx=sel||ph;set(v.slice(0,s)+p+tx+q+v.slice(e),s+p.length,s+p.length+tx.length);};
+    const lines=(fn,re)=>{
+      const ls=v.lastIndexOf('\n',s-1)+1;let le=v.indexOf('\n',e);if(le<0)le=v.length;
+      const arr=v.slice(ls,le).split('\n');const all=arr.every(l=>re.test(l));
+      const o=arr.map((l,i)=>all?l.replace(re,''):fn(l.replace(/^(#{1,6}\s|>\s?|\s*[-*+]\s(\[[ xX]\]\s)?|\s*\d+\.\s)/,''),i)).join('\n');
+      set(v.slice(0,ls)+o+v.slice(le),ls,ls+o.length);};
+    const block=(str,off,len)=>{
+      const before=v.slice(0,s),after=v.slice(e);
+      const pre=before===''||before.endsWith('\n\n')?'':before.endsWith('\n')?'\n':'\n\n';
+      const post=after===''||after.startsWith('\n\n')?'':after.startsWith('\n')?'\n':'\n\n';
+      const base=s+pre.length;set(before+pre+str+post+after,base+off,base+off+len);};
+    const tx=(d)=>sel||d;
+    switch(kind){
+      case'h1':return lines(l=>'# '+l,/^#\s/);
+      case'h2':return lines(l=>'## '+l,/^##\s/);
+      case'h3':return lines(l=>'### '+l,/^###\s/);
+      case'bold':return wrap('**','**','굵은 텍스트');
+      case'italic':return wrap('*','*','기울임 텍스트');
+      case'strike':return wrap('~~','~~','취소선 텍스트');
+      case'code':return wrap('`','`','code');
+      case'quote':return lines(l=>'> '+l,/^>\s?/);
+      case'ul':return lines(l=>'- '+l,/^- (?!\[[ xX]\])/);
+      case'ol':return lines((l,i)=>(i+1)+'. '+l,/^\d+\.\s/);
+      case'task':return lines(l=>'- [ ] '+l,/^- \[[ xX]\]\s/);
+      case'codeblock':{const c=tx('코드를 입력하세요');return block('```bash\n'+c+'\n```',8,c.length);}
+      case'link':{const c=tx('링크 텍스트');return set(v.slice(0,s)+`[${c}](https://)`+v.slice(e),s+c.length+3,s+c.length+11);}
+      case'image':{const c=tx('대체 텍스트');return set(v.slice(0,s)+`![${c}](https://)`+v.slice(e),s+c.length+4,s+c.length+12);}
+      case'table':return block('| 항목 | 설명 |\n|---|---|\n| 내용 | 내용 |',2,2);
+      case'hr':return block('---',3,0);
+    }
+  }
+  sync(from,to,who){
+    if(this.props.scrollSync===false||this.state.mode!=='split'||!from||!to)return;
+    if(this.lock&&this.lock!==who)return;
+    this.lock=who;clearTimeout(this.lt);this.lt=setTimeout(()=>{this.lock=null;},120);
+    const r=from.scrollTop/((from.scrollHeight-from.clientHeight)||1);to.scrollTop=r*(to.scrollHeight-to.clientHeight);
+  }
+  renderVals(){
+    const {text,saved,mode,savedAt,cursor}=this.state;const t=this.theme();const dirty=text!==saved;
+    const mk=m=>m===mode?{bg:'#fbf9f5',fg:'#2b2723',sh:'0 1px 2px rgba(60,45,30,.12)'}:{bg:'transparent',fg:'#7a7064',sh:'none'};
+    const a={};['h1','h2','h3','bold','italic','strike','quote','ul','ol','task','code','codeblock','link','image','table','hr'].forEach(k=>a[k]=()=>this.apply(k));
+    const chars=text.length,lns=text?text.split('\n').length:0,noSp=text.replace(/\s/g,'').length;
+    return {
+      a,text,taRef:this.taRef,pvRef:this.pvRef,toast:this.state.toast,confirm:this.state.confirm,
+      mb:{split:mk('split'),edit:mk('edit'),preview:mk('preview')},
+      setSplit:()=>this.setState({mode:'split'}),setEdit:()=>this.setState({mode:'edit'}),setPreview:()=>this.setState({mode:'preview'}),
+      edDisplay:mode==='preview'?'none':'flex',pvDisplay:mode==='edit'?'none':'flex',divDisplay:mode==='split'?'block':'none',
+      pvBg:t.bg,pvLabel:t.label,pvRule:t.rule,
+      readTime:`약 ${Math.max(1,Math.round(noSp/500))}분 분량`,
+      cursorInfo:`${cursor.ln}행 ${cursor.col}열`,
+      counts:`${chars.toLocaleString()}자 · 공백 제외 ${noSp.toLocaleString()}자 · ${lns}줄`,
+      dotColor:dirty?'oklch(0.62 0.13 50)':'#9cb38f',
+      saveLabel:dirty?'저장되지 않은 변경 사항':(savedAt?`저장됨 · ${savedAt}`:'변경 없음'),
+      onChange:e=>{this.setState({text:e.target.value});this.updCursor();},
+      onSelect:()=>this.updCursor(),
+      onKeyDown:e=>{
+        const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
+        if(mod&&k==='b'){e.preventDefault();this.apply('bold');}
+        else if(mod&&k==='i'){e.preventDefault();this.apply('italic');}
+        else if(mod&&k==='k'){e.preventDefault();this.apply('link');}
+        else if(e.key==='Tab'){e.preventDefault();const ta=e.target,s=ta.selectionStart,en=ta.selectionEnd;const v=this.state.text;this.setState({text:v.slice(0,s)+'  '+v.slice(en)},()=>ta.setSelectionRange(s+2,s+2));}
+      },
+      onEdScroll:e=>this.sync(e.target,this.pvRef.current,'ed'),
+      onPvScroll:e=>this.sync(e.target,this.taRef.current,'pv'),
+      onPvClick:e=>{const an=e.target.closest&&e.target.closest('a[data-anchor]');if(!an)return;e.preventDefault();
+        const pv=this.pvRef.current;const id=decodeURIComponent(an.getAttribute('data-anchor'));const tg=pv.querySelector(`[id="${CSS.escape(id)}"]`);
+        if(tg){this.lock='pv';clearTimeout(this.lt);this.lt=setTimeout(()=>{this.lock=null;},700);pv.scrollTo({top:tg.offsetTop-24,behavior:'smooth'});}},
+      save:this.save,cancel:this.cancel,discard:this.discard,
+      closeConfirm:()=>this.setState({confirm:false}),stop:e=>e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>
